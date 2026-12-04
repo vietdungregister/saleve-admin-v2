@@ -1,4 +1,4 @@
-/* salevề admin prototype · admin.js · 13/10/2026
+/* dealhoàn admin prototype · admin.js · 13/10/2026
    Chỉ phục vụ xem mẫu: sprite icon, thanh demo, mở/đóng drawer-modal-popover, tab, toast, phím tắt.
    Không phải code sản phẩm. */
 (function () { try { if (!/[?&]clean=/.test(location.search)) history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'clean=1' + location.hash); } catch (e) {}
@@ -99,7 +99,7 @@
     var opts = SCREENS.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === cur ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('');
     var bar = document.createElement('div');
     bar.className = 'demo';
-    bar.innerHTML = '<span class="demo__tag">prototype</span><span>salevề · admin</span>' +
+    bar.innerHTML = '<span class="demo__tag">prototype</span><span>dealhoàn · admin</span>' +
       '<select id="demo-screen" aria-label="Màn">' + opts + '</select>' +
       '<select id="demo-role" aria-label="Vai trò"><option value="admin">Xem với vai: Quản trị (admin)</option><option value="ops">Xem với vai: Vận hành (ops)</option><option value="finance">Xem với vai: Kế toán (finance)</option></select>' +
       '<span class="demo__r">Thanh này không thuộc thiết kế · <a href="?clean=1">ẩn</a> · phím <span class="kbd">?</span> xem phím tắt</span>';

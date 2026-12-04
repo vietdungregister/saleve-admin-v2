@@ -1,5 +1,5 @@
 /* ============================================================
-   salevề admin · prototype V2 (hướng P1+) · admin-v2.css
+   dealhoàn admin · prototype V2 (hướng P1+) · admin-v2.css
    Nạp SAU admin.css. Chỉ chứa phần mới theo nghiên cứu 14–15/10/2026:
    hộp việc + SLA, trạng thái 3 cột, ví 3 ô, panel xem nhanh, trang hồ sơ,
    ghi chú nội bộ nền vàng, mã lý do, bulk bar duyệt lô, STK che + hiện số.
@@ -18,12 +18,23 @@
 /* ---------- Sidebar: nhóm 4 mục hộp việc có đếm, rail 64 ---------- */
 .sb__item .n{margin-left:auto}
 .sb__item--inbox{font-weight:600}
+/* menu vừa màn cao 800 (R-42) */
+.sb__item{padding-top:7px;padding-bottom:7px}
+.sb__group{padding-top:12px}
+/* logo dealhoàn (SVG, 04/12): khối ảnh, không co; "deal" theo color của .sb__logo */
+.sb__logo{display:block;flex-shrink:0}
+.sb__mark{display:none;width:36px;height:36px}
 @media (max-width:1180px){
   .sb__brand .sb__tag,.sb__group,.sb__item span,.sb__foot .sb__sync,.sb__user div,.sb__out span{display:none}
-  .sb__item{justify-content:center;padding:0}
-  .sb__item .n{position:absolute;top:4px;right:6px;margin:0}
-  .sb__item{position:relative}
+  .sb__logo{display:none}
+  .sb__mark{display:block}
+  .sb__item{justify-content:center;padding:11px 0;position:relative}
+  .sb__item .n{position:absolute;top:2px;left:calc(50% + 3px);margin:0;min-width:16px;height:16px;padding:0 4px;font-size:10px}
+  .hd__search{width:320px}
 }
+/* còn mục bên dưới thì có bóng mờ ở đáy */
+.sb__nav{background:linear-gradient(rgba(42,33,27,0),var(--sb-bg) 70%) center bottom/100% 32px no-repeat local,linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.45)) center bottom/100% 24px no-repeat scroll}
+.hd__search input,.fsearch input{text-overflow:ellipsis}
 
 /* ---------- Dãy nút đếm theo trạng thái việc (NT-4, NT-22) ---------- */
 .counts{display:flex;gap:6px;flex-wrap:wrap}
@@ -359,7 +370,7 @@ body.is-clean .demo-only,body.is-clean .set__k code{display:none!important}
 .theme-sw{left:12px;right:auto;bottom:12px;width:calc(var(--sb-w) - 24px);justify-content:space-between;padding:3px;box-shadow:none}
 .theme-sw span{display:none}
 .theme-sw button{flex:1;justify-content:center;padding:0 6px;font-size:11px}
-.sb__foot{padding-bottom:44px}
+body:not(.is-clean) body:not(.is-clean) body:not(.is-clean) body:not(.is-clean) .sb__foot{padding-bottom:44px}
 @media (max-width:1180px){.theme-sw{width:auto;left:8px}.theme-sw button{font-size:0;gap:0}}
 body.is-clean .theme-sw{display:none}
 .wallet3{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
